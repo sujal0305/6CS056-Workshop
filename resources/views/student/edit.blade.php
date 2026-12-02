@@ -1,72 +1,42 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Edit Course</title>
-</head>
-<body>
-    <h1>Edit Course</h1>
+@extends('layouts.app')
 
-    @if($errors->any())
-        <div>
-            <h3>Please fix the following errors:</h3>
-            <ul>
-                @foreach($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                @endforeach
-            </ul>
-        </div>
-    @endif
+@section('title', 'Edit Student')
 
-    <form action="/courses/{{ $course->id }}" method="POST">
+@section('content')
+    <h1>Edit Student</h1>
+
+    @include('partials.errors')
+
+    <form action="{{ route('students.update', $student) }}" method="POST">
         @csrf
         @method('PUT')
-
         <div>
             <label for="name">Name</label>
-            <input type="text" id="name" name="name" value="{{ old('name', $course->name) }}">
+            <input type="text" id="name" name="name" value="{{ old('name', $student->name) }}">
         </div>
         <br>
-
         <div>
-            <label for="description">Description</label>
-            <textarea id="description" name="description">{{ old('description', $course->description) }}</textarea>
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" value="{{ old('email', $student->email) }}">
         </div>
         <br>
-
         <div>
-            <label for="duration">Duration (weeks)</label>
-            <input type="number" id="duration" name="duration" min="1" value="{{ old('duration', $course->duration) }}">
+            <label for="phone">Phone</label>
+            <input type="text" id="phone" name="phone" value="{{ old('phone', $student->phone) }}">
         </div>
         <br>
-
         <div>
-            <label for="fee">Fee</label>
-            <input type="number" id="fee" name="fee" step="0.01" min="0" value="{{ old('fee', $course->fee) }}">
+            <label for="address">Address</label>
+            <textarea id="address" name="address">{{ old('address', $student->address) }}</textarea>
         </div>
         <br>
-
         <div>
-            <label for="difficulty">Difficulty</label>
-            <select id="difficulty" name="difficulty">
-                @foreach(['Easy', 'Medium', 'Hard'] as $level)
-                    <option value="{{ $level }}" {{ old('difficulty', $course->difficulty) === $level ? 'selected' : '' }}>{{ $level }}</option>
-                @endforeach
-            </select>
+            <label for="date_of_birth">Date of Birth</label>
+            <input type="date" id="date_of_birth" name="date_of_birth" value="{{ old('date_of_birth', $student->date_of_birth?->format('Y-m-d')) }}">
         </div>
         <br>
-
-        <div>
-            <label>
-                <input type="checkbox" name="is_active" value="1" {{ old('is_active', $course->is_active) ? 'checked' : '' }}>
-                Active
-            </label>
-        </div>
-        <br>
-
-        <button type="submit">Update Course</button>
+        <button type="submit">Update Student</button>
     </form>
-
     <br>
-    <a href="/courses">Back to Courses</a>
-</body>
-</html>
+    <a href="{{ route('students.index') }}">Back to Students</a>
+@endsection

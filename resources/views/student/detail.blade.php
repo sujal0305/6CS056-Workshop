@@ -1,25 +1,25 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Course Details</title>
-</head>
-<body>
-    <h1>Course Details</h1>
+@extends('layouts.app')
 
-    @if(session('success'))
-        <p>{{ session('success') }}</p>
-    @endif
+@section('title', 'Student Details')
 
-    <p><strong>ID:</strong> {{ $course->id }}</p>
-    <p><strong>Name:</strong> {{ $course->name }}</p>
-    <p><strong>Description:</strong> {{ $course->description }}</p>
-    <p><strong>Duration:</strong> {{ $course->duration }} weeks</p>
-    <p><strong>Fee:</strong> {{ $course->fee }}</p>
-    <p><strong>Difficulty:</strong> {{ $course->difficulty }}</p>
-    <p><strong>Active:</strong> {{ $course->is_active ? 'Yes' : 'No' }}</p>
+@section('content')
+    <h1>Student Details</h1>
 
-    <a href="/courses/{{ $course->id }}/edit">Edit Course</a>
+    <p><strong>ID:</strong> {{ $student->id }}</p>
+    <p><strong>Name:</strong> {{ $student->name }}</p>
+    <p><strong>Email:</strong> {{ $student->email }}</p>
+    <p><strong>Phone:</strong> {{ $student->phone }}</p>
+    <p><strong>Address:</strong> {{ $student->address }}</p>
+    <p>
+        <strong>Date of Birth:</strong>
+        {{ $student->date_of_birth?->format('d M Y') }}
+    </p>
+    <p>
+        <strong>Age:</strong>
+        {{ $student->age ?? 'Not available' }}
+    </p>
+
+    <a href="{{ route('students.edit', $student) }}">Edit Student</a>
     <br>
-    <a href="/courses">Back to Courses</a>
-</body>
-</html>
+    <a href="{{ route('students.index') }}">Back to Students</a>
+@endsection
