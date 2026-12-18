@@ -5,13 +5,54 @@ namespace App\Http\Controllers;
 use App\Http\Requests\StoreStudentRequest;
 use App\Http\Requests\UpdateStudentRequest;
 use App\Models\Student;
+use Illuminate\Http\Request;
 
 class StudentController extends Controller
 {
     public function index()
     {
-        return view('student.list', [
-            'students' => Student::all(),
+        // Only returns the page. Students are loaded by JavaScript via data()
+        return view('student.list');
+    }
+
+    public function data(Request $request)
+    {
+        $perPage = 5;
+
+        // 1. Get the search term from the request
+        $search = trim((string) $request->query('search', ''));
+
+        // 2. Get the requested page (never less than 1)
+        $page = max(1, (int) $request->query('page', 1));
+
+        // 3. Create a Student query
+        $query = Student::query();
+
+        // 4. Apply the search condition if a search term exists
+        if ($search !== '') {
+            $query->where(function ($q) use ($search) {
+                $q->where('name', 'like', '%' . $search . '%')
+                  ->orWhere('email', 'like', '%' . $search . '%')
+                  ->orWhere('phone', 'like', '%' . $search . '%');
+            });
+        }
+
+        // Total matching records, used to calculate the last page
+        $total = $query->count();
+        $lastPage = max(1, (int) ceil($total / $perPage));
+
+        // 5. Apply pagination using skip() and take()
+        $students = $query
+            ->orderBy('id')
+            ->skip(($page - 1) * $perPage)
+            ->take($perPage)
+            ->get();
+
+        // 6. Return the students and pagination information as JSON
+        return response()->json([
+            'students' => $students,
+            'current_page' => $page,
+            'last_page' => $lastPage,
         ]);
     }
 
