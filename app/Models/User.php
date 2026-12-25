@@ -31,9 +31,7 @@ class User extends Authenticatable
         ];
     }
 
-    /**
-     * A user has many courses (one-to-many).
-     */
+   
     public function courses(): HasMany
     {
         return $this->hasMany(Course::class);
