@@ -27,7 +27,7 @@
                             Students
                         </a>
 
-                        <form method="POST" action="/logout" class="inline">
+                        <form method="POST" action="{{ route('logout') }}" class="inline">
                             @csrf
                             <button type="submit"
                                     class="rounded px-3 py-2 text-sm hover:bg-gray-700 cursor-pointer">

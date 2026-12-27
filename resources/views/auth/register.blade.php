@@ -7,7 +7,7 @@
         <h2 class="mb-6 text-center text-2xl font-bold text-gray-900">Register</h2>
 
         <div class="rounded-lg border border-gray-200 bg-white p-6 shadow-sm">
-            <form method="POST" action="/register" class="space-y-4">
+            <form method="POST" action="{{ route('register') }}" class="space-y-4">
                 @csrf
 
                 <div>
